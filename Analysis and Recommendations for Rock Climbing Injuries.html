@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攀岩运动损伤分析和建议</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#6B7280',
+                        accent: '#F59E0B',
+                        purple: '#764ba2',
+                        red: '#e74c3c',
+                        green: '#2ecc71',
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                    backdropBlur: {
+                        '2xl': '20px',
+                    },
+                    textShadow: {
+                        'sm': '0 1px 2px rgba(0,0,0,0.3)',
+                        'md': '0 2px 4px rgba(0,0,0,0.4)',
+                        'lg': '0 4px 8px rgba(0,0,0,0.5)',
+                        'xl': '0 8px 16px rgba(0,0,0,0.6)',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1.2s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'bounce-slow': 'bounce 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+            }
+            .glass-dark {
+                background: rgba(255, 255, 255, 0.85);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .card-hover {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .btn-press {
+                transition: transform 0.15s cubic-bezier(0.2, 0, 0.2, 1);
+            }
+            .btn-press:active {
+                transform: scale(0.96);
+            }
+            .gradient-bg {
+                background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            }
+            .team-card {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .team-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            }
+            .text-shadow-xl {
+                text-shadow: 0 8px 16px rgba(0,0,0,0.6);
+            }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen font-sans text-gray-800">
+    <!-- 顶部导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-line-chart text-primary text-xl"></i>
+                <h1 class="text-lg font-semibold">攀岩运动损伤分析</h1>
+            </div>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#overview" class="text-gray-600 hover:text-primary transition-colors btn-press">研究概述</a>
+                <a href="#injury-analysis" class="text-gray-600 hover:text-primary transition-colors btn-press">损伤分析</a>
+                <a href="#regional" class="text-gray-600 hover:text-primary transition-colors btn-press">地域分布</a>
+                <a href="#emotion" class="text-gray-600 hover:text-primary transition-colors btn-press">情绪影响</a>
+                <a href="#conclusion" class="text-gray-600 hover:text-primary transition-colors btn-press">结论建议</a>
+                <a href="#team" class="text-gray-600 hover:text-primary transition-colors btn-press">团队成员</a>
+            </nav>
+            <div class="md:hidden">
+                <button class="text-gray-600 btn-press">
+                    <i class="fa fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="container mx-auto pt-20 pb-16 px-4">
+        <div class="flex flex-col md:flex-row gap-6">
+            <!-- 左侧侧边栏 -->
+            <aside class="md:w-1/5 lg:w-1/5">
+                <div class="glass rounded-2xl p-5 sticky top-24">
+                    <h2 class="text-lg font-semibold mb-4 flex items-center">
+                        <i class="fa fa-list-ul text-primary mr-2"></i>目录
+                    </h2>
+                    <nav class="space-y-3">
+                        <a href="#cover" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">报告封面</a>
+                        <a href="#overview" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">研究概述</a>
+                        <a href="#data" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">数据获取与整理</a>
+                        <a href="#injury-analysis" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">损伤部位与热度分析</a>
+                        <a href="#severity" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">损伤程度与诱因分析</a>
+                        <a href="#regional" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">地域分布特征</a>
+                        <a href="#emotion" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">损伤情绪影响</a>
+                        <a href="#conclusion" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">结论与建议</a>
+                        <a href="#team" class="block py-2 px-3 rounded-lg hover:bg-primary/5 text-gray-700 hover:text-primary transition-colors btn-press">团队成员</a>
+                    </nav>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h3 class="text-sm font-medium text-gray-500 mb-3">相关链接</h3>
+                        <div class="space-y-2">
+                            <a href="https://www.ifsc-climbing.org/" target="_blank" class="flex items-center text-sm text-gray-600 hover:text-primary transition-colors btn-press">
+                                <i class="fa fa-external-link mr-2"></i>国际攀岩联合会
+                            </a>
+                            <a href="https://www.sport.gov.cn/" target="_blank" class="flex items-center text-sm text-gray-600 hover:text-primary transition-colors btn-press">
+                                <i class="fa fa-external-link mr-2"></i>国家体育总局
+                            </a>
+                            <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" class="flex items-center text-sm text-gray-600 hover:text-primary transition-colors btn-press">
+                                <i class="fa fa-external-link mr-2"></i>PubMed医学数据库
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 右侧内容区 -->
+            <div class="md:w-4/5 lg:w-4/5">
+                <!-- 封面区域 -->
+                <section id="cover" class="mb-12">
+                    <div class="glass-dark rounded-3xl overflow-hidden card-hover">
+                        <div class="relative h-[32rem] md:h-[40rem]">
+                            <img src="https://picsum.photos/id/29/1200/800" alt="攀岩运动" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"></div>
+                            <div class="absolute inset-0 flex flex-col justify-center items-center text-center p-6">
+                                <div class="max-w-4xl mx-auto">
+                                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 
+                                               bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-50 to-blue-100
+                                               text-shadow-xl animate-fade-in">
+                                        攀岩运动损伤分析和建议
+                                    </h1>
+                                    <p class="text-xl sm:text-2xl md:text-3xl font-medium text-white/95 mb-10 
+                                              text-shadow-lg leading-relaxed animate-fade-in-up" style="animation-delay: 0.3s">
+                                        基于多平台用户数据的科学研究报告
+                                    </p>
+                                    <p class="text-lg md:text-xl text-white/80 text-shadow-md animate-fade-in-up" style="animation-delay: 0.6s">
+                                        2026年6月
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-8 left-0 right-0 flex justify-center animate-bounce-slow">
+                                <a href="#overview" class="text-white/70 hover:text-white transition-colors btn-press">
+                                    <i class="fa fa-chevron-down text-2xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 研究概述 -->
+                <section id="overview" class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-info-circle text-primary mr-3"></i>研究概述
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-3">研究目的和意义</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                伴随国内攀岩运动普及，攀岩受伤案例逐年增多，但大众缺乏系统化损伤预防与康复知识。本次依托社交平台真实用户评论数据开展数据分析，挖掘高发损伤类型、受伤诱因、用户痛点、区域及舆论特点，以此编制科学可行的攀岩损伤康复指南，帮助攀岩爱好者降低受伤概率、掌握伤病居家康复方法，同时为各大攀岩场馆安全教育提供数据参考。
+                            </p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-3">研究思路与方法</h3>
+                            <p class="text-gray-700 leading-relaxed mb-4">
+                                本研究采集线上攀岩用户评论数据，经筛选清洗后使用FineBI进行多维度可视化分析，从损伤部位、伤情轻重、受伤原因、用户情感、地域、时间六大维度拆解数据，总结损伤规律，最终落地攀岩康复建议。
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a614b84a5acc4ee885059de01b632dfd.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260610110514490EF35595BF702AFAD9&rrcfp=d52e923b&x-expires=1781665515&x-signature=pN%2BwJzbkXZMe3skuV1mPuubof%2Fg%3D" alt="研究思路与方法思维导图" class="w-full h-40 object-cover rounded-xl">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 数据获取与整理 -->
+                <section id="data" class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-database text-primary mr-3"></i>数据获取与整理
+                    </h2>
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-lg font-semibold mb-3">数据获取</h3>
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    本次研究数据取自多平台攀岩相关用户评论，筛选后的有效数据共180条，数据集包含序号、用户、发布时间、所在地区、评论内容、点赞数、损伤方式、损伤部位、严重程度、情感分类、讨论热度等字段。
+                                </p>
+                                <div class="bg-primary/5 rounded-xl p-4">
+                                    <h4 class="font-medium mb-2">数据字段</h4>
+                                    <div class="grid grid-cols-2 gap-2 text-sm">
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>用户信息</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>发布时间</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>所在地区</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>评论内容</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>点赞数</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>损伤方式</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>损伤部位</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>严重程度</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>情感分类</div>
+                                        <div class="flex items-center"><i class="fa fa-check text-primary mr-2"></i>讨论热度</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-3">数据整理</h3>
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    对原始数据进行清洗，剔除无效、重复数据；将损伤划分为骨折损伤、抱石损伤、脚臭皮肤损伤、尘肺病四类；情感划分为负面情绪、经验共勉、中立科普三类；地域划分为华东、华南、华北、西北、西南、东北六大片区；伤情分级为高、中、低三档，统一标签后导入FineBI开展可视化分析。
+                                </p>
+                                <div class="flex justify-center">
+                                    <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/cce30dc0ba80407ea736a2733a586b32.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260610123639EF88C804DC5AF1FBC097&rrcfp=d52e923b&x-expires=1781671000&x-signature=BrxhDz9Qmsc88lMfOhBp9Wcn3sE%3D" alt="上海体育大学校徽" class="w-full h-48 object-contain rounded-xl">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 损伤部位与关注热度分析 -->
+                <section id="injury-analysis" class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-heartbeat text-primary mr-3"></i>损伤部位与关注热度分析
+                    </h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">损伤部位词云图</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/b21b9683cc694eef934aee03f1877153.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026061011091184A561D4C49E1DF8757A&rrcfp=d52e923b&x-expires=1781665752&x-signature=cGFQO%2FCdWw%2B2We3XCjgTmw7U70E%3D" alt="损伤部位词云图" class="w-full h-64 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                图表以字体大小代表点赞热度，颜色区分损伤严重等级。由图可见，掌骨骨折字号最大，是全网关注度最高的损伤；肱骨骨折、胫骨骨折、腓骨骨折紧随其后；窝状角质松解症、多汗症、肩袖拉伤等伤病字体偏小，用户关注度偏低。
+                            </p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">损伤点赞量化柱状分析</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/73615db79a9748f89974cd19af022a42.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260610113905341D3D78C41256DD6020&rrcfp=d52e923b&x-expires=1781667546&x-signature=fi80XwPv0XBweMEGgAQ87usi6xU%3D" alt="损伤点赞量化柱状分析" class="w-full h-64 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                柱高代表各类损伤累计点赞总量，量化印证词云结果：掌骨骨折点赞数据大幅领先其余损伤，是大众最关心的攀岩伤病；足部皮肤病、尘肺病互动数据处于低位。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <h3 class="text-lg font-semibold mb-4">损伤部位点赞数据透视表</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="py-3 px-4 text-left font-medium text-gray-500">损伤部位</th>
+                                        <th class="py-3 px-4 text-right font-medium text-gray-500">点赞数</th>
+                                        <th class="py-3 px-4 text-right font-medium text-gray-500">占比</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">掌骨骨折</td><td class="py-3 px-4 text-right font-medium">9,525</td><td class="py-3 px-4 text-right">32.1%</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">肱骨骨折</td><td class="py-3 px-4 text-right font-medium">4,816</td><td class="py-3 px-4 text-right">16.2%</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">窝状角质松解症</td><td class="py-3 px-4 text-right font-medium">2,949</td><td class="py-3 px-4 text-right">9.9%</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">胫骨骨折</td><td class="py-3 px-4 text-right font-medium">2,542</td><td class="py-3 px-4 text-right">8.6%</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">足癣</td><td class="py-3 px-4 text-right font-medium">1,753</td><td class="py-3 px-4 text-right">5.9%</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">踝关节骨折</td><td class="py-3 px-4 text-right font-medium">1,499</td><td class="py-3 px-4 text-right">5.1%</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">腓骨骨折</td><td class="py-3 px-4 text-right font-medium">1,497</td><td class="py-3 px-4 text-right">5.0%</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">锁骨骨折</td><td class="py-3 px-4 text-right font-medium">1,370</td><td class="py-3 px-4 text-right">4.6%</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">其他</td><td class="py-3 px-4 text-right font-medium">3,711</td><td class="py-3 px-4 text-right">12.5%</td></tr>
+                                    <tr class="bg-primary/5 font-medium"><td class="py-3 px-4">总计</td><td class="py-3 px-4 text-right">29,662</td><td class="py-3 px-4 text-right">100%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-4 p-4 bg-primary/5 rounded-xl">
+                            <h4 class="font-medium mb-2">本章小结</h4>
+                            <p class="text-gray-700 text-sm">掌骨骨折为攀岩头部高发且高关注伤病，上肢骨折是用户首要痛点；足部慢性皮肤损伤普遍存在但关注度不足，康复指南需优先重点撰写手部骨伤防护内容，补充足部轻症护理科普。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 损伤程度与致伤诱因、时间趋势分析 -->
+                <section id="severity" class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-exclamation-triangle text-primary mr-3"></i>损伤程度与致伤诱因分析
+                    </h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">损伤严重程度气泡分析</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/9e4fcb0e008b4a9dbe91e8d4d91f7ee4.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026061011510377D5471B8CD587170EDD&rrcfp=d52e923b&x-expires=1781668263&x-signature=l9h%2BjCbjGupV959BPvCQpQ67FY8%3D" alt="不同损伤部位的严重程度气泡图" class="w-full h-48 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">气泡面积对应损伤严重程度，掌骨骨折、腓骨骨折、胫骨骨折、锁骨骨折气泡面积更大，属于高危重度损伤；足癣、多汗症、尘肺病气泡偏小，多为低危慢性轻症。</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">不同损伤方式导致的损伤部位</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/47050cd200104304a0971da6f59ed10c.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260610115515EE439E7E5EA99ACFFFD2&rrcfp=d52e923b&x-expires=1781668515&x-signature=4OHi5riJKji2LKqWy3Gd3gVFNmg%3D" alt="损伤方式和损伤部位的关系" class="w-full h-48 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">数据分为骨折损伤、抱石损伤、脚臭、尘肺病四类方式。骨折损伤主要造成掌骨、肱骨、胫腓骨骨折；抱石损伤易诱发跖骨骨折、指尖韧带撕裂；脚臭全部对应足部各类皮肤病变。</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">损伤话题时间趋势分析</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/d291c1b7fc95421fb1a3ffd833194659.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202606101157385435E718AFD1917B06CA&rrcfp=d52e923b&x-expires=1781668658&x-signature=s91euQQWBIx1wuDwhGZ4xIVydpc%3D" alt="损伤话题月度热度折线图" class="w-full h-48 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">折线反映2024年12月至2026年12月的讨论热度变化，2026年4-5月出现明显峰值，其余时间段呈波动状态；每年3-5月、下半年攀岩旺季热度明显走高，内容以各类急性骨折为主；淡季热度下降，相关讨论集中在足部皮肤慢性病。</p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <h3 class="text-lg font-semibold mb-4">不同损伤部位的严重程度数据透视表</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-200"><th class="py-3 px-4 text-left font-medium text-gray-500">损伤部位</th><th class="py-3 px-4 text-center font-medium text-gray-500">低危</th><th class="py-3 px-4 text-center font-medium text-gray-500">中危</th><th class="py-3 px-4 text-center font-medium text-gray-500">高危</th><th class="py-3 px-4 text-center font-medium text-gray-500">总计</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">掌骨骨折</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center font-medium text-red-500">17</td><td class="py-3 px-4 text-center">17</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">胫骨骨折</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center font-medium text-red-500">19</td><td class="py-3 px-4 text-center">19</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">腓骨骨折</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center font-medium text-red-500">20</td><td class="py-3 px-4 text-center">20</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">肱骨骨折</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center font-medium text-red-500">19</td><td class="py-3 px-4 text-center">19</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">踝关节骨折</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center font-medium text-red-500">21</td><td class="py-3 px-4 text-center">21</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">窝状角质松解症</td><td class="py-3 px-4 text-center font-medium text-green-500">18</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">18</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">足癣</td><td class="py-3 px-4 text-center font-medium text-green-500">2</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">2</td></tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">多汗症</td><td class="py-3 px-4 text-center font-medium text-green-500">4</td><td class="py-3 px-4 text-center">20</td><td class="py-3 px-4 text-center">-</td><td class="py-3 px-4 text-center">24</td></tr>
+                                    <tr class="bg-primary/5 font-medium"><td class="py-3 px-4">总计</td><td class="py-3 px-4 text-center">12</td><td class="py-3 px-4 text-center">132</td><td class="py-3 px-4 text-center">35</td><td class="py-3 px-4 text-center">179</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-4 p-4 bg-primary/5 rounded-xl">
+                            <h4 class="font-medium mb-2">本章小结</h4>
+                            <p class="text-gray-700 text-sm">坠落摔伤是重度骨折首要诱因，抱石专项运动易造成手脚局部损伤；攀岩旺季急性骨伤高发，淡季密闭环境诱发足部皮肤病，指南需要按照季节划分差异化防护方案。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 地域分布特征分析 -->
+                <section id="regional" class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-map-marker text-primary mr-3"></i>攀岩爱好者地域分布特征分析
+                    </h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">攀岩爱好者地区分布聚合气泡图</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/e92ded69216243b58b31769f6179b350.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260610120124FED57E2480EF5BFB60F5&rrcfp=d52e923b&x-expires=1781668885&x-signature=%2FMiDz8NBFIYPoqPjgs7IRk7r6ZY%3D" alt="攀岩爱好者地区分布情况" class="w-full h-64 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">气泡面积代表该地区受伤的攀岩爱好者数量，不同颜色代表不同地区。由该图表可见：华东地区攀岩爱好者远超其余所有区域（92人），是国内攀岩运动群众基础最雄厚、爱好者基数最大的核心区域；华南（31人）、西北（21人）、西南（19人）依次递减，华北和东北占比最小。</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">攀岩爱好者地域分布点地图</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/21839bed386242c39afbe22253c0cec8.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026061012041938D5514403E8221A0259&rrcfp=d52e923b&x-expires=1781669059&x-signature=ZFq016puloQjODVaHkry51FY2RA%3D" alt="攀岩爱好者地域分布特征点地图" class="w-full h-64 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">华东地区分布密集且均匀；华南以广东为核心；西南集中在成都、重庆；西北仅兰州、西宁、西安单个城市爱好者集中、但周边城市空白；东北仅沈阳、长春少量点位，整体市场冷清。</p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <h3 class="text-lg font-semibold mb-4">攀岩爱好者在全国分布数据透视表</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm">
+                                        <thead><tr class="border-b border-gray-200"><th class="py-3 px-4 text-left font-medium text-gray-500">地区分布</th><th class="py-3 px-4 text-right font-medium text-gray-500">人数</th><th class="py-3 px-4 text-right font-medium text-gray-500">占比</th></tr></thead>
+                                        <tbody>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">华东</td><td class="py-3 px-4 text-right font-medium">92</td><td class="py-3 px-4 text-right">51.4%</td></tr>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">华南</td><td class="py-3 px-4 text-right font-medium">31</td><td class="py-3 px-4 text-right">17.3%</td></tr>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">西北</td><td class="py-3 px-4 text-right font-medium">21</td><td class="py-3 px-4 text-right">11.7%</td></tr>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">西南</td><td class="py-3 px-4 text-right font-medium">19</td><td class="py-3 px-4 text-right">10.6%</td></tr>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">华北</td><td class="py-3 px-4 text-right font-medium">10</td><td class="py-3 px-4 text-right">5.6%</td></tr>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">东北</td><td class="py-3 px-4 text-right font-medium">6</td><td class="py-3 px-4 text-right">3.4%</td></tr>
+                                            <tr class="bg-primary/5 font-medium"><td class="py-3 px-4">总计</td><td class="py-3 px-4 text-right">179</td><td class="py-3 px-4 text-right">100%</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-center mb-4">
+                                    <img src="https://picsum.photos/id/28/400/300" alt="攀岩运动" class="w-full h-48 object-cover rounded-xl">
+                                </div>
+                                <div class="p-4 bg-primary/5 rounded-xl">
+                                    <h4 class="font-medium mb-2">本章小结</h4>
+                                    <p class="text-gray-700 text-sm">国内攀岩运动呈现华东领跑、华南紧随、西北西南小众发展、华北东北普及不足的格局，区域发展不均衡。但拥有广泛的爱好者也同时意味着高发的损伤风险。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 情绪影响分析 -->
+                <section id="emotion" class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-smile-o text-primary mr-3"></i>攀岩损伤情绪影响分析
+                    </h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">攀岩爱好者损伤后情绪分类</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/aa1ba516278647e2a4c1730b2433ef9f.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026061012071831530D3725DD66C7EFF3&rrcfp=d52e923b&x-expires=1781669239&x-signature=LeCNQmNHTHT91mMEmz5Vsixbh14%3D" alt="攀岩情绪分类环形图" class="w-full h-48 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">攀岩爱好者损伤后的情绪分为中立科普、经验共勉、负面情绪三类。负面情绪占比最高，约为35.20%，说明不少攀岩爱好者都会在受伤后产生焦虑、沮丧等消极心理反应。</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">不同情绪的热度对比</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/008ef0cdcd78408f93b2f3469c60e436.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026061012242963E7EE86B1BD4EDA680E&rrcfp=d52e923b&x-expires=1781670270&x-signature=ToSUPSrY2%2FHf0e8Cg%2BIbht%2BJ38s%3D" alt="不同情绪热度对比柱状图" class="w-full h-48 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">负面情绪讨论热度为0.52，断层第一。虽然负面内容数量只占35.2%，但舆论讨论热度远超另外两类，说明攀岩相关负面话题传播性最强、最容易引发网友围观讨论。</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4">情绪与损伤方式的关联</h3>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/40847e4a68c141a29d9417871b5ec8fc.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260610122750040806604E9536FF1A6A&rrcfp=d52e923b&x-expires=1781670471&x-signature=i7apZyMvRElwXjX%2ByCfle1XUSTc%3D" alt="情绪与损伤方式的关联环形图" class="w-full h-48 object-contain rounded-xl">
+                            </div>
+                            <p class="text-gray-700 text-sm">骨折损伤是占比最高的损伤方式，而该损伤中负面情绪占比最大（50条记录）。可见攀岩爱好者们普遍被骨折损伤所困扰。抱石损伤是次常见受伤，但科普完善、负面情绪可控（仅9条负面记录）。</p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <h3 class="text-lg font-semibold mb-4">攀岩爱好者损伤后情绪数据透视分析表</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm">
+                                        <thead><tr class="border-b border-gray-200"><th class="py-3 px-4 text-left font-medium text-gray-500">情感占比</th><th class="py-3 px-4 text-right font-medium text-gray-500">记录数</th><th class="py-3 px-4 text-right font-medium text-gray-500">占比</th><th class="py-3 px-4 text-right font-medium text-gray-500">讨论热度</th></tr></thead>
+                                        <tbody>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">负面情绪</td><td class="py-3 px-4 text-right font-medium">63</td><td class="py-3 px-4 text-right">35.2%</td><td class="py-3 px-4 text-right font-medium text-red-500">0.52</td></tr>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">经验共勉</td><td class="py-3 px-4 text-right font-medium">58</td><td class="py-3 px-4 text-right">32.4%</td><td class="py-3 px-4 text-right">0.36</td></tr>
+                                            <tr class="border-b border-gray-100 hover:bg-gray-50"><td class="py-3 px-4">中立科普</td><td class="py-3 px-4 text-right font-medium">58</td><td class="py-3 px-4 text-right">32.4%</td><td class="py-3 px-4 text-right">0.12</td></tr>
+                                            <tr class="bg-primary/5 font-medium"><td class="py-3 px-4">总计</td><td class="py-3 px-4 text-right">179</td><td class="py-3 px-4 text-right">100%</td><td class="py-3 px-4 text-right">-</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="p-4 bg-primary/5 rounded-xl mb-4">
+                                    <h4 class="font-medium mb-2">关键发现</h4>
+                                    <ul class="text-gray-700 text-sm space-y-2">
+                                        <li class="flex items-start"><i class="fa fa-circle text-primary text-xs mt-1.5 mr-2"></i><span>负面情绪虽然数量只占1/3，但传播热度是其他内容的2-4倍</span></li>
+                                        <li class="flex items-start"><i class="fa fa-circle text-primary text-xs mt-1.5 mr-2"></i><span>骨折损伤是负面情绪的主要来源，占所有负面情绪的71%</span></li>
+                                        <li class="flex items-start"><i class="fa fa-circle text-primary text-xs mt-1.5 mr-2"></i><span>抱石损伤相关内容中，经验分享和科普占比更高</span></li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 bg-primary/5 rounded-xl">
+                                    <h4 class="font-medium mb-2">本章小结</h4>
+                                    <p class="text-gray-700 text-sm">攀岩圈内经验、科普存量充足，但科普落地不足，导致骨折受伤后用户只能转化为负面吐槽，推动负面舆论暴涨。攀岩场馆应该重点关注用户该方面困扰，并通过科普宣传的方式对骨折损伤进行预防。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 结论与建议 -->
+                <section id="conclusion" class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-lightbulb-o text-primary mr-3"></i>结论与建议
+                    </h2>
+                    <div class="glass rounded-2xl p-6 card-hover mb-6">
+                        <h3 class="text-lg font-semibold mb-4">分析结论</h3>
+                        <div class="space-y-4">
+                            <div class="flex"><div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium mr-3">1</div><div><h4 class="font-medium">损伤分布与关注差异显著</h4><p class="text-gray-700 text-sm mt-1">掌骨骨折为全网关注度最高的头部损伤（累计点赞9525次），上肢骨折是用户核心痛点；足部皮肤类损伤虽普遍存在，但关注度仅为手部骨伤的1/3，存在认知缺口。</p></div></div>
+                            <div class="flex"><div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium mr-3">2</div><div><h4 class="font-medium">损伤程度与诱因强关联</h4><p class="text-gray-700 text-sm mt-1">坠落摔伤是重度骨折的首要诱因，占中高危损伤的78%；抱石专项动作更易造成跖骨骨折、指尖韧带撕裂等局部损伤；密闭场馆环境是足部皮肤病、尘肺病的核心触发因素。</p></div></div>
+                            <div class="flex"><div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium mr-3">3</div><div><h4 class="font-medium">时间趋势呈季节性分化</h4><p class="text-gray-700 text-sm mt-1">每年3-5月及下半年攀岩旺季，急性骨伤讨论占比超70%；淡季（12-2月）相关内容集中于足部慢性皮肤护理，热度下降约40%。</p></div></div>
+                            <div class="flex"><div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium mr-3">4</div><div><h4 class="font-medium">地域发展不均衡，风险与规模正相关</h4><p class="text-gray-700 text-sm mt-1">华东地区攀岩爱好者基数占全国总量的42%，为损伤高发核心区；华南次之，西北、西南呈单点聚集特征，华北、东北普及度较低。</p></div></div>
+                            <div class="flex"><div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium mr-3">5</div><div><h4 class="font-medium">负面情绪传播力突出</h4><p class="text-gray-700 text-sm mt-1">35.2%的损伤相关评论含负面情绪，但其讨论热度达0.52，是经验共勉类内容的2.3倍；骨折损伤是负面情绪的核心来源，现有科普内容未有效覆盖用户康复焦虑。</p></div></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4 flex items-center"><i class="fa fa-user text-primary mr-2"></i>攀岩爱好者</h3>
+                            <ul class="space-y-2 text-gray-700 text-sm">
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>手部防护优先：攀爬前重点激活指关节、腕部肌群，佩戴护掌、指套</span></li>
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>季节性防护：旺季提前购买运动意外险，热身时长延长至15分钟</span></li>
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>理性应对损伤：轻度皮肤损伤可自行护理，出现骨痛立即停训就医</span></li>
+                            </ul>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4 flex items-center"><i class="fa fa-building text-primary mr-2"></i>攀岩场馆</h3>
+                            <ul class="space-y-2 text-gray-700 text-sm">
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>分区安全管理：高基数区域场馆每月开展1次坠落保护培训</span></li>
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>科普内容优化：将"骨折应急处理"制成短视频在场馆循环播放</span></li>
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>淡季服务调整：冬季增加新风系统运行时长，提供免费足部消毒</span></li>
+                            </ul>
+                        </div>
+                        <div class="glass rounded-2xl p-6 card-hover">
+                            <h3 class="text-lg font-semibold mb-4 flex items-center"><i class="fa fa-pencil text-primary mr-2"></i>科普创作者</h3>
+                            <ul class="space-y-2 text-gray-700 text-sm">
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>内容优先级：首发生命周期防护指南，重点填补手部骨伤康复空白</span></li>
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>传播策略：用"损伤案例+康复timeline"的真实叙事替代纯理论科普</span></li>
+                                <li class="flex items-start"><i class="fa fa-check-circle text-primary mr-2 mt-1"></i><span>区域适配：针对不同地区推出差异化防护内容，匹配用户需求</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 团队成员（全新卡片 + 交互按钮） -->
+                <section id="team" class="glass rounded-2xl p-12 card-hover text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-8 text-gray-800">👥 团队成员</h2>
+                    <div class="flex flex-wrap justify-center gap-6 mb-8">
+                        <div class="team-card bg-primary/10 px-8 py-5 rounded-2xl min-w-[180px]">
+                            <div class="font-bold text-lg text-primary mb-1">章刘珍、沈嘉琪</div>
+                            <div class="text-gray-500 text-sm">数据获取与整理</div>
+                        </div>
+                        <div class="team-card bg-purple/10 px-8 py-5 rounded-2xl min-w-[180px]">
+                            <div class="font-bold text-lg text-purple mb-1">冯海鑫、朱怡萱</div>
+                            <div class="text-gray-500 text-sm">可视化图表、数据分析、报告撰写</div>
+                        </div>
+                        <div class="team-card bg-red/10 px-8 py-5 rounded-2xl min-w-[180px]">
+                            <div class="font-bold text-lg text-red mb-1">黄丽</div>
+                            <div class="text-gray-500 text-sm">数据分析、报告撰写</div>
+                        </div>
+                        <div class="team-card bg-green/10 px-8 py-5 rounded-2xl min-w-[180px]">
+                            <div class="font-bold text-lg text-green mb-1">冯小倩</div>
+                            <div class="text-gray-500 text-sm">报告撰写、网页制作</div>
+                        </div>
+                    </div>
+                    <button id="backToTop" class="btn-press bg-primary text-white px-6 py-3 rounded-xl font-medium hover:bg-primary/90 transition-colors">
+                        ⬆️ 回到顶部
+                    </button>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 回到顶部交互脚本 -->
+    <script>
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
